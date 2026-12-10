@@ -58,7 +58,7 @@ WORKER_TEST_PORT = "latest"                                     # app:test's tem
 WORKER_PROD_URL = "https://{{env.APP_NAME}}.gedw99.workers.dev"  # app:deploy
 # cliftonc's icelight, cloned unchanged into workers/icelight
 ICELIGHT_DIR = "workers/icelight"
-ICELIGHT_REF = "latest"
+ICELIGHT_REF = "901cfdc"
 ICELIGHT_INGEST_URL = "https://icelight-event-ingest.gedw99.workers.dev"
 ICELIGHT_QUERY_URL = "https://icelight-query-api.gedw99.workers.dev"
 # Cloudflare dashboard for our account (the account ID isn't secret)
