@@ -42,23 +42,23 @@
 
 [tools]
 node = "latest"
-aube = "2.8.1"   # aube owns this repo's JS packages (aube-lock.yaml). Pin exactly: "2" picked an old 2.2.17
-jq = "1.8.2"
+aube = "latest"   # aube owns this repo's JS packages (aube-lock.yaml). Pin exactly: "2" picked an old 2.2.17
+jq = "latest"
 "fnox" = "latest"
 pnpm = "latest"  # only for icelight, which pins it as its packageManager
-usage = "7.0.1"  # tab-completion and --help for tasks and their flags (#USAGE lines)
+usage = "latest"  # tab-completion and --help for tasks and their flags (#USAGE lines)
 
 [env]
 # This repo's Worker (the app component), in workers/app
 APP_DIR = "workers/app"
 APP_NAME = "basin-cube"                                       # the Worker and its D1 database; workers/app/wrangler.jsonc must match
-WORKER_PORT = "8787"                                          # app:dev
+WORKER_PORT = "latest"                                          # app:dev
 WORKER_URL = "http://localhost:{{env.WORKER_PORT}}"
-WORKER_TEST_PORT = "8788"                                     # app:test's temporary Worker, so it works next to app:dev
+WORKER_TEST_PORT = "latest"                                     # app:test's temporary Worker, so it works next to app:dev
 WORKER_PROD_URL = "https://{{env.APP_NAME}}.gedw99.workers.dev"  # app:deploy
 # cliftonc's icelight, cloned unchanged into workers/icelight
 ICELIGHT_DIR = "workers/icelight"
-ICELIGHT_REF = "901cfdc"
+ICELIGHT_REF = "latest"
 ICELIGHT_INGEST_URL = "https://icelight-event-ingest.gedw99.workers.dev"
 ICELIGHT_QUERY_URL = "https://icelight-query-api.gedw99.workers.dev"
 # Cloudflare dashboard for our account (the account ID isn't secret)
