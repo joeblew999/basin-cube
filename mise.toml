@@ -41,11 +41,11 @@
 #     and a bare PATH; CI (.github/workflows/test.yml) runs `mise trust && mise install` then 3:test on fresh Linux and macOS.
 
 [tools]
-node = "26.11.1"
+node = "latest"
 aube = "2.8.1"   # aube owns this repo's JS packages (aube-lock.yaml). Pin exactly: "2" picked an old 2.2.17
 jq = "1.8.2"
-fnox = "1.40.0"
-pnpm = "9.15.4"  # only for icelight, which pins it as its packageManager
+"fnox" = "latest"
+pnpm = "latest"  # only for icelight, which pins it as its packageManager
 usage = "7.0.1"  # tab-completion and --help for tasks and their flags (#USAGE lines)
 
 [env]
