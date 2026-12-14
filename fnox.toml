@@ -1,9 +1,12 @@
 # Cloudflare credentials from the macOS keychain (same entries remy-auth uses).
-[providers.keychain]
-type = "keychain"
-service = "fnox"
+
+[providers.project]
+# This project's own secrets: the "Projects/basin-cube" folder in NodeWarden.
+type    = "bitwarden"
+profile = "NodeWarden"
+folder  = "Projects/basin-cube"
 
 [secrets]
-CLOUDFLARE_API_TOKEN = { provider = "keychain", value = "CLOUDFLARE_API_TOKEN" }
-CLOUDFLARE_ACCOUNT_ID= { provider = "keychain", value = "CLOUDFLARE_ACCOUNT_ID" }
-ICELIGHT_API_TOKEN= { provider = "keychain", value = "ICELIGHT_API_TOKEN" }
+CLOUDFLARE_API_TOKEN = { provider = "shared", value = "CLOUDFLARE_API_TOKEN" }
+CLOUDFLARE_ACCOUNT_ID= { provider = "shared", value = "CLOUDFLARE_ACCOUNT_ID" }
+ICELIGHT_API_TOKEN= { provider = "project", value = "ICELIGHT_API_TOKEN" }
