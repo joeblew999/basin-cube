@@ -81,7 +81,7 @@ What we found across the 103 checkouts under joeblew999/. The survey was read-on
   - Checkers include `.github`'s `cf:token-check`, `charter token`, auth-service's `cf:token:*`, basin-cube's `cloudflare:status` and Miniflare's `env:status`.
   - Push tools include `dev secrets`, `irgo secrets push` and charter's `cloudflare:secrets`.
 - **The in-house attempts.** None of them solves this, and none needs to be kept for it:
-  - **vault and orangevault:** a self-hosted Bitwarden. It stores secrets, but doesn't make or scope Cloudflare tokens.
+  - **vault and orangevault:** a self-hosted Bitwarden (orangevault was evaluated and retired on 2026-12-14 in favour of NodeWarden). It stores secrets, but doesn't make or scope Cloudflare tokens.
   - **iam:** deprecated; it handled end users signing in.
   - **auth-service:** single sign-on for end users, plus a checklist for making tokens by hand.
   - **claude-rig's `docs/concepts/secrets.md`:** a good written policy, but Mac-only, and only two repos follow it.

@@ -18,11 +18,11 @@
 
 ## 2026-10-23: what was changed, and what's left
 
-**Global Rust removed.** `rust = "1.99.1"` is gone from `~/.config/mise/config.toml` (the file before is kept as `config.toml.before-2026-10-23`), and rustup's default is now 1.99.1, what repos without a Rust pin were getting anyway. Checked in a fresh shell: factory-gateway still gets 1.98.1 (its own pin); orangevault and basin-cube get 1.99.1 (rustup's default); http-nu gets its `rust-toolchain.toml` (stable) instead of 1.99.1; jackdaw and pgauthz now ask for their own toolchains (nightly-2026-03-05, 1.93), which rustup downloads on first build.
+**Global Rust removed.** `rust = "1.99.1"` is gone from `~/.config/mise/config.toml` (the file before is kept as `config.toml.before-2026-10-23`), and rustup's default is now 1.99.1, what repos without a Rust pin were getting anyway. Checked in a fresh shell: factory-gateway still gets 1.98.1 (its own pin); orangevault (evaluated and retired on 2026-12-14 in favour of NodeWarden) and basin-cube get 1.99.1 (rustup's default); http-nu gets its `rust-toolchain.toml` (stable) instead of 1.99.1; jackdaw and pgauthz now ask for their own toolchains (nightly-2026-03-05, 1.93), which rustup downloads on first build.
 
 **Fixed and pushed:** cf-do-locator (pins node, which `npm:wrangler` and `npx` need) and auth-service (pins `usage` as a prebuilt binary instead of `cargo:usage-cli`, which needed Rust, and gh). Both now pass the bare check. Three broken npm tools were reinstalled locally (see [aube findings](../aube/findings.md)), which fixed pnpm in cf-connectrpc-middleware and google_maps.
 
-**Fine as they are:** orangevault takes Rust from the system rustup by design (its `mise.toml` says so). workers-rs-util pins Node per task, speckle keeps its mise configs in subfolders, and google_maps' "go" was a word in a comment. graphite-ubuntu, ifc-ubuntu, ifclite-ubuntu and shadcn-templ-demo pin their tools but haven't installed them (`mise install`).
+**Fine as they are:** orangevault (since retired) takes Rust from the system rustup by design (its `mise.toml` says so). workers-rs-util pins Node per task, speckle keeps its mise configs in subfolders, and google_maps' "go" was a word in a comment. graphite-ubuntu, ifc-ubuntu, ifclite-ubuntu and shadcn-templ-demo pin their tools but haven't installed them (`mise install`).
 
 **Not touched, the owner's call:**
 
