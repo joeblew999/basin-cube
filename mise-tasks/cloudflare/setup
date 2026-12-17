@@ -24,8 +24,8 @@ if [ -z "$account" ]; then
     echo "   wrangler sees several accounts. Run again with: mise run cloudflare:setup --account <id>" >&2; exit 1
   fi
 fi
-printf '%s' "$account" | fnox set -p keychain CLOUDFLARE_ACCOUNT_ID > /dev/null
-echo "   $account stored in fnox"
+VAULT_VALUE="$account" mise run -q vault:set CLOUDFLARE_ACCOUNT_ID > /dev/null
+echo "   $account stored in NodeWarden"
 
 echo "== 3. dev token"
 token=$(fnox_secret CLOUDFLARE_API_TOKEN)
@@ -34,7 +34,7 @@ if [ -n "$token" ] && [ "$(cf_api "$token" "/accounts/$account/tokens?per_page=1
 else
   dev_token_help
   echo "   Paste it here (hidden):"
-  fnox set -p keychain CLOUDFLARE_API_TOKEN
+  mise run -q vault:set CLOUDFLARE_API_TOKEN
 fi
 
 echo "== check"

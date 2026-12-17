@@ -13,6 +13,6 @@ groups=$(curl -sf -H "$auth" "$api/permission_groups" | jq -c --argjson names "$
 [ "$(jq length <<<"$groups")" = 4 ] || { echo "could not find all 4 permission groups" >&2; exit 1; }
 body=$(jq -n --arg acc "com.cloudflare.api.account.$CLOUDFLARE_ACCOUNT_ID" --argjson groups "$groups" \
   '{name: "icelight", policies: [{effect: "allow", resources: {($acc): "*"}, permission_groups: $groups}]}')
-curl -sf -X POST -H "$auth" -H 'content-type: application/json' "$api" -d "$body" | jq -er .result.value \
-  | fnox set -p keychain ICELIGHT_API_TOKEN
-echo "created token 'icelight' and stored ICELIGHT_API_TOKEN in fnox: $CF_DASH_URL/api-tokens"
+token=$(curl -sf -X POST -H "$auth" -H 'content-type: application/json' "$api" -d "$body" | jq -er .result.value)
+VAULT_VALUE="$token" mise run -q vault:set ICELIGHT_API_TOKEN > /dev/null
+echo "created token 'icelight' and stored ICELIGHT_API_TOKEN in NodeWarden: $CF_DASH_URL/api-tokens"
